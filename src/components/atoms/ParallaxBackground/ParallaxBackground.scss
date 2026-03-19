@@ -1,0 +1,53 @@
+@import '../../../styles/variables';
+
+.parallax {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0; // Cambiado de -1 a 0 para asegurar visibilidad
+  overflow: hidden;
+  background: #050505; // Fondo ultra oscuro para contraste
+
+  &__layer {
+    position: absolute;
+    top: -30%; // Más margen para el movimiento
+    left: -30%;
+    width: 160%;
+    height: 160%;
+    pointer-events: none;
+    will-change: transform;
+
+    &--back {
+      // Puntos blancos grandes y brillantes
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 2px, transparent 0);
+      background-size: 80px 80px;
+      // Movimiento aumentado de 30px a 150px
+      transform: translate(calc(var(--move-x) * -150px), calc(var(--move-y) * -150px));
+    }
+
+    &--mid {
+      // Orbes naranjas medianos
+      background-image: radial-gradient(circle, rgba($color-primary, 0.5) 4px, transparent 0);
+      background-size: 150px 150px;
+      // Movimiento aumentado a 250px
+      transform: translate(calc(var(--move-x) * -250px), calc(var(--move-y) * -250px));
+    }
+
+    &--front {
+      // Discos grandes de luz
+      background-image: radial-gradient(circle, rgba($color-primary, 0.3) 10px, transparent 0);
+      background-size: 400px 400px;
+      // Movimiento aumentado a 400px
+      transform: translate(calc(var(--move-x) * -400px), calc(var(--move-y) * -400px));
+    }
+
+    &--glow {
+      // Nebulosa central que sigue al mouse
+      background: radial-gradient(circle at 50% 50%, rgba($color-primary, 0.2) 0%, transparent 50%);
+      transform: translate(calc(var(--move-x) * 300px), calc(var(--move-y) * 300px));
+      filter: blur(100px);
+    }
+  }
+}

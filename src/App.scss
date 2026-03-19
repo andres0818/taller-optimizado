@@ -1,0 +1,87 @@
+@import './styles/variables';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-main;
+  background-color: $color-bg;
+  color: $color-text;
+  overflow-x: hidden;
+}
+
+.landing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 60px 20px;
+  z-index: 1; // Un nivel por encima del fondo (que es 0)
+
+  &__header {
+    text-align: center;
+    margin-bottom: 60px;
+    z-index: 10; // Extra seguridad para interactividad
+  }
+
+  &__title {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.2; // Aumentado para evitar cortes en el degradado
+    padding-bottom: 5px; // Espacio extra para descendentes
+    background: linear-gradient(135deg, #fff 0%, $color-primary 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block; // Asegura que el gradiente se aplique bien al bloque
+  }
+
+  &__subtitle {
+    color: $color-text-dim;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  &__main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__footer {
+    margin-top: 60px;
+    color: $color-text-dim;
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+}
+
+.loader {
+  font-size: 1.2rem;
+  color: $color-primary;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.error-message {
+  color: #ff4d4d;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
