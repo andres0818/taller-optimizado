@@ -1,14 +1,25 @@
-import { useState, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
+
+interface TiltState {
+  x: number;
+  y: number;
+}
+
+interface UseTiltReturn {
+  style: React.CSSProperties;
+  onMouseMove: (e: React.MouseEvent<HTMLElement>) => void;
+  onMouseLeave: () => void;
+}
 
 /**
  * Hook para efecto de inclinación 3D
  * @param {number} maxRotation - Máximo ángulo de rotación
- * @returns {object} { style, onMouseMove, onMouseLeave }
+ * @returns {UseTiltReturn} { style, onMouseMove, onMouseLeave }
  */
-export const useTilt = (maxRotation = 15) => {
-  const [rotation, setRotation] = useState({ x: 0, y: 0 });
+export const useTilt = (maxRotation = 15): UseTiltReturn => {
+  const [rotation, setRotation] = useState<TiltState>({ x: 0, y: 0 });
 
-  const handleMouseMove = useCallback((e) => {
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
     const centerX = left + width / 2;
     const centerY = top + height / 2;
@@ -25,7 +36,7 @@ export const useTilt = (maxRotation = 15) => {
     setRotation({ x: 0, y: 0 });
   }, []);
 
-  const style = {
+  const style: React.CSSProperties = {
     transform: `perspective(1000px) rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
     transition: rotation.x === 0 && rotation.y === 0 ? 'transform 0.5s ease' : 'none',
   };

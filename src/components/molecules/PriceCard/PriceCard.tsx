@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { useTilt } from '../../../hooks/useTilt';
 import Button from '../../atoms/Button/Button';
+import { PriceCardProps } from '../../../types/crypto';
 import './PriceCard.scss';
 
-const PriceCard = ({ title, price, history, onRefresh }) => {
+const PriceCard: React.FC<PriceCardProps> = ({ title, price, history, onRefresh }) => {
   const { style, onMouseMove, onMouseLeave } = useTilt(10);
-  const [showHistory, setShowHistory] = useState(false);
+  const [showHistory, setShowHistory] = useState<boolean>(false);
 
-  const formatPrice = (p) => {
+  const formatPrice = (p: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',

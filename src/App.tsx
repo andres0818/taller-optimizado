@@ -4,7 +4,7 @@ import PriceCard from './components/molecules/PriceCard/PriceCard';
 import ParallaxBackground from './components/atoms/ParallaxBackground/ParallaxBackground';
 import './App.scss';
 
-function App() {
+const App: React.FC = () => {
   const { price, history, loading, error, refresh } = useBitcoinData();
 
   if (error) return <div className="error-message">{error}</div>;

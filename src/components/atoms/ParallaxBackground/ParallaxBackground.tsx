@@ -1,12 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, CSSProperties } from 'react';
 import './ParallaxBackground.scss';
 
-const ParallaxBackground = () => {
+// Extendemos CSSProperties para que acepte variables personalizadas de CSS
+interface ParallaxStyle extends CSSProperties {
+  '--move-x'?: number;
+  '--move-y'?: number;
+}
+
+const ParallaxBackground: React.FC = () => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-
+    const handleMouseMove = (e: MouseEvent) => {
       const x = (e.clientX / window.innerWidth) - 0.5;
       const y = (e.clientY / window.innerHeight) - 0.5;
       setMousePos({ x, y });
@@ -16,7 +21,7 @@ const ParallaxBackground = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  const style = {
+  const style: ParallaxStyle = {
     '--move-x': mousePos.x,
     '--move-y': mousePos.y,
   };
